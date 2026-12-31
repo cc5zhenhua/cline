@@ -2,234 +2,60 @@
   <img src="assets/icons/icon.png" width="80" alt="Cline" />
 </p>
 
-<h1 align="center">Cline</h1>
+<h1 align="center">Cline 增强版</h1>
 
 <p align="center">
-The open source coding agent in your IDE, terminal, & desktop!
+基于 <a href="https://github.com/cline/cline">Cline</a> 二次开发的 AI 编程助手
 </p>
 
-<div align="center">
+## 项目简介
 
-<div align="center">
-<table>
-<tbody>
-<td align="center">
-<a href="https://docs.cline.bot" target="_blank"><strong>Docs</strong></a>
-</td>
-<td align="center">
-<a href="https://discord.gg/cline" target="_blank"><strong>Discord</strong></a>
-</td>
-<td align="center">
-<a href="https://www.reddit.com/r/cline/" target="_blank"><strong>r/cline</strong></a>
-</td>
-<td align="center">
-<a href="https://github.com/cline/cline/discussions/categories/feature-requests?discussions_q=is%3Aopen+category%3A%22Feature+Requests%22+sort%3Atop" target="_blank"><strong>Feature Requests</strong></a>
-</td>
-<td align="center">
-<a href="https://cline.bot/join-us" target="_blank"><strong>Join us!</strong></a>
-</td>
-</tbody>
-</table>
-</div>
+本项目基于开源 AI 编程助手 [Cline](https://github.com/cline/cline) 进行二次开发，在保留 Cline 全部核心能力（多模型接入、Plan/Act 模式、MCP 扩展等）的基础上，重点优化了界面布局与文件操作体验，让「边聊边改代码」更顺手。
 
-</div>
+## 界面预览
 
-<br>
+![Cline 增强版界面截图](screenshot.png)
 
-<div align="center">
-<table>
-<tr>
-<td align="center" width="50%">
+## 相比原版 Cline 的优化
 
-### CLI
+- 📂 **文件树**：内置项目文件树面板，直接浏览、打开项目结构
+- 🔍 **文件搜索**：快速搜索项目中的文件
+- 🧱 **终端与聊天布局**：终端与聊天面板自由排列，边运行命令边与 AI 对话
+- ✏️ **文件编辑**：支持在界面中直接编辑文件，AI 的修改实时可见
+- 🗂️ **多工作空间**：支持同时添加和切换多个工作空间，一站式管理多个项目
+- ⚡ **多实例运行**：支持同时运行多个实例，多任务并行处理，互不干扰
 
-Run Cline in your terminal.
-Interactive chat or fully headless 
-for CI/CD and scripting.
+## 主要功能
 
-```
-npm i -g cline
-```
+- **跨文件代码修改**：自动读取项目结构，理解文件之间的关联，协调修改多处代码
+- **Diff 审查与回滚**：每次修改以 diff 形式展示，可审阅、调整或撤销，支持 Checkpoint 回滚
+- **终端命令执行**：安装依赖、运行构建、执行测试，实时查看命令输出
+- **Plan / Act 双模式**：先规划后执行，关键操作需人工确认，也可开启自动批准
+- **项目规则**：通过 `.clinerules` 定义项目规范，AI 自动遵循
+- **MCP 扩展**：连接数据库、调用 API、操作外部系统
 
-<a href="./apps/cli/README.md">Learn more</a>
-<br><br>
+## 支持的 LLM Provider
 
-</td>
-<td align="center" width="50%">
+不锁定任何单一厂商，按需选择：
 
-### Desktop App
+| Provider | 说明 |
+|----------|------|
+| Anthropic | Claude 系列 |
+| OpenAI | GPT 系列 |
+| Google | Gemini 系列 |
+| OpenRouter | 200+ 模型任选 |
+| AWS Bedrock | Claude、Llama 等 |
+| Cerebras / Groq | 高速推理模型 |
+| **Ollama / LM Studio** | **本地模型，离线可用，代码不出本机** |
+| 任意 OpenAI 兼容 API | 自建或第三方端点 |
 
-Cline as a native app for macOS and Windows.
-Run agent sessions in any folder, schedule
-routines, and manage models, plugins, and MCP servers.
+## 适合人群
 
-<a href="https://cline.bot/desktop">Download for macOS and Windows</a>
-<br><br>
+- 希望在 IDE 中获得可视化、对话式 AI 编程体验的开发者
+- 需要使用本地模型（Ollama 等）保障代码隐私的团队与个人
+- 经常需要边跑终端命令、边和 AI 讨论并修改代码的工程师
+- 想基于 Cline 继续二次开发的开源爱好者
 
-</td>
-</tr>
-<tr>
-<td align="center" width="50%">
+## 使用许可
 
-### VS Code Extension
-
-AI coding assistant in your editor.
-Create files, run commands, browse the web,
-and use tools with human-in-the-loop approval.
-
-<a href="https://marketplace.visualstudio.com/items?itemName=saoudrizwan.claude-dev">Install from VS Marketplace</a>
-<br><br>
-
-</td>
-<td align="center" width="50%">
-
-### JetBrains Plugin
-
-The same Cline experience in IntelliJ IDEA,
-PyCharm, WebStorm, GoLand, and the rest of
-the JetBrains family.
-
-<a href="https://plugins.jetbrains.com/plugin/28247-cline">Install from JetBrains Marketplace</a>
-<br><br>
-
-</td>
-</tr>
-</table>
-</div>
-
-<div align="center">
-<table>
-<tr>
-<td align="center">
-
-### SDK
-
-Build your own AI agents and integrations powered by the same engine that runs the CLI, desktop app, VS Code extension, and JetBrains plugin. Custom tools, multi-agent teams, connectors, scheduled automations, and more.
-
-```
-npm install @cline/sdk
-```
-
-<a href="https://docs.cline.bot/cline-sdk/overview">Documentation</a>
-<br><br>
-
-</td>
-</tr>
-</table>
-</div>
-
----
-
-## Index
-
-| Product | Description | Location | CHANGELOG |
-|---------|------------|--------------|--------------|
-| **SDK** | Node.js programmatic agent API and extension exports. | [`sdk/`](https://github.com/cline/cline/tree/main/sdk) | [CHANGELOG.md](https://github.com/cline/cline/blob/main/sdk/CHANGELOG.md) |
-| **CLI** | Terminal UI, headless mode, shell commands, and CLI-specific flows. | [`apps/cli/`](https://github.com/cline/cline/tree/main/apps/cli) | [CHANGELOG.md](https://github.com/cline/cline/blob/main/apps/cli/CHANGELOG.md) |
-| **VS Code Extension** | The Marketplace extension and extension host integration. | [`apps/vscode/`](https://github.com/cline/cline/tree/main/apps/vscode) | [CHANGELOG.md](https://github.com/cline/cline/blob/main/CHANGELOG.md) |
-| **Desktop App** | Native macOS and Windows app (Tauri shell, Bun sidecar, Next.js UI). | [`apps/examples/desktop-app/`](https://github.com/cline/cline/tree/main/apps/examples/desktop-app) | [CHANGELOG.md](https://github.com/cline/cline/blob/main/apps/examples/desktop-app/CHANGELOG.md) |
-| **JetBrains Plugin** | JetBrains-hosted client that talks to the shared agent core. | Currently we are not open-sourcing JetBrains plugins | - |
-| **Docs site** | Public documentation pages. | [`docs/`](https://docs.cline.bot/) | - |
-
-## Edits Code Across Your Project
-
-Cline reads your project structure, understands the relationships between files, and makes coordinated changes across your codebase. It monitors linter and compiler errors as it works, fixing issues like missing imports, type mismatches, and syntax errors before you even see them. In VS Code and JetBrains, every edit shows up as a diff you can review, modify, or revert. All changes are tracked with checkpoints, so you can easily undo the agent's work.
-
-## Runs Bash Commands
-
-Cline executes commands directly in your terminal and watches the output in real time. Install packages, run build scripts, execute tests, deploy applications, manage databases. For long-running processes like dev servers, Cline continues working in the background and reacts to new output as it appears, catching compile errors, test failures, and server crashes as they happen.
-
-## Plan and Act
-
-Toggle between Plan mode and Act mode. In Plan mode, Cline explores your codebase, asks clarifying questions, and lays out a strategy. Once you're aligned, switch to Act mode and Cline executes the plan. Every file edit and terminal command requires your approval, so you stay in control of what actually changes. Or toggle auto-approve and let Cline run autonomously.
-
-## Rules and Skills
-
-Define project-specific rules in `.clinerules` files that guide how Cline works in your codebase: coding standards, architecture conventions, deployment procedures, testing requirements. Rules are picked up automatically by the CLI, VS Code extension, and JetBrains plugin. Use skills to let the model load specific rules when needed.
-
-## Works With Every Model
-
-Cline is not locked to a single AI provider. Use whichever model fits your workflow:
-
-| Provider | Models |
-|----------|--------|
-| Anthropic | Claude Opus, Sonnet, Haiku |
-| OpenAI | GPT series models |
-| Google | Gemini series models |
-| OpenRouter | 200+ models from any provider |
-| Vercel AI Gateway | Route to many providers through one gateway |
-| AWS Bedrock | Claude, Llama, and more |
-| Azure / GCP Vertex | All hosted models |
-| Cerebras / Groq | Fast inference models |
-| Ollama / LM Studio | Run local models on your machine |
-| Any OpenAI-compatible API | Self-hosted or third-party endpoints |
-
-## Extend With Plugins or MCP Servers
-
-Extend Cline's capabilities with plugins. Using the SDK, register tools and lifecycle hooks programmatically through the plugin system for logging, auditing, policy enforcement, or adding domain-specific capabilities. Simple plugin example below.
-
-```typescript
-import { Agent, createTool } from "@cline/sdk"
-
-const deployTool = createTool({
-  name: "deploy",
-  description: "Deploy the current branch to staging.",
-  inputSchema: { type: "object", properties: { env: { type: "string" } }, required: ["env"] },
-  execute: async (input) => {
-    // your deployment logic
-  },
-})
-
-const agent = new Agent({ tools: [deployTool], /* ... */ })
-```
-...or use [MCPs](https://github.com/modelcontextprotocol) to connect to databases, query APIs, manage cloud infrastructure, and interact with external systems. Use [community-built servers](https://github.com/modelcontextprotocol/servers) or ask Cline to create custom tools on the fly. In the CLI, manage servers with `cline mcp`.
-
-## Multi-Agent Teams
-
-Coordinate multiple agents working together on complex tasks. A coordinator agent breaks the work into subtasks and delegates to specialist agents, each with their own tools and context. Team state persists across sessions so you can pick up where you left off.
-
-```bash
-cline --team-name auth-sprint "Plan and implement user authentication with tests"
-```
-
-## Scheduled Agents
-
-Run agents on cron schedules for recurring automations. Daily PR summaries, weekly dependency checks, codebase health reports. Schedules persist across restarts and run independently of any terminal session.
-
-```bash
-cline schedule create "PR summary" \
-  --cron "0 9 * * MON-FRI" \
-  --prompt "List all open PRs and their review status" \
-  --workspace /path/to/repo
-```
-
-## Connect to Slack, Telegram, Discord, and More
-
-Chat with your agent from any messaging platform: Telegram, Slack, Discord, Google Chat, WhatsApp, and Linear. Each conversation thread maps to an agent session with full context. Set up access control to restrict who can interact with your agent.
-
-```bash
-# Connect to Telegram
-cline connect telegram -k $BOT_TOKEN
-# Connect to Slack through webhook
-cline connect slack --bot-token $SLACK_TOKEN --signing-secret $SECRET --base-url $URL
-# Connect to Slack using socket mode
-cline connect slack --bot-token $SLACK_TOKEN --app-token $SLACK_APP_TOKEN
-```
-
-## Headless CLI for CI/CD
-
-Run Cline with zero interaction for scripting and automation. Pipe input, get JSON output, chain commands, integrate into CI/CD pipelines.
-
-```bash
-cline "Run tests and fix any failures"
-git diff origin/main | cline "Review these changes for issues"
-cline --json "List all TODO comments" | jq -r 'select(.type == "agent_event" and .event.text) | .event.text'
-```
-
-## Contributing
-
-Start with the [Contributing Guide](CONTRIBUTING.md). Join our [Discord](https://discord.gg/cline) and head to the `#contributors` channel to connect with other contributors. Check our [careers page](https://cline.bot/join-us) for full-time roles.
-
-## License
-
-[Apache 2.0 © 2026 Cline Bot Inc.](./LICENSE)
+本软件个人免费使用。
