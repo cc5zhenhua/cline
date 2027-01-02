@@ -12,6 +12,18 @@
 
 本项目基于开源 AI 编程助手 [Cline](https://github.com/cline/cline) 进行二次开发，在保留 Cline 全部核心能力（多模型接入、Plan/Act 模式、MCP 扩展等）的基础上，重点优化了界面布局与文件操作体验，让「边聊边改代码」更顺手。
 
+<p align="center">
+  <img src="screenshot.png" width="800" alt="Cline 增强版界面预览" />
+</p>
+
+<p align="center">
+  <img src="screenshot2.png" width="800" alt="Cline 增强版界面预览 2" />
+</p>
+
+<p align="center">
+  <img src="screenshot3.png" width="800" alt="Cline 增强版界面预览 3" />
+</p>
+
 ## 相比原版 Cline 的优化
 
 - 📂 **文件树**：内置项目文件树面板，直接浏览、打开项目结构
